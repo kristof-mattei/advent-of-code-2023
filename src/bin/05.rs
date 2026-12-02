@@ -1,11 +1,11 @@
 use std::fmt::Debug;
 use std::ops::Range;
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
 use self::parse::{IndividualSeeds, RangeOfSeeds};
 
-advent_of_code_2023::solution!(309_796_150, 50_716_416);
+advent_of_code::solution!(309_796_150, 50_716_416);
 
 #[derive(Debug, PartialEq, Eq)]
 struct Almanac {
@@ -392,8 +392,8 @@ impl Parts for Solution {
 #[cfg(test)]
 mod tests {
     mod part_1 {
-        use advent_of_code_2023::shared::solution::read_file_examples;
-        use advent_of_code_2023::test_part_1;
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::test_part_1;
         use pretty_assertions::assert_eq;
 
         use crate::parse::{IndividualSeeds, parse_lines};
@@ -472,8 +472,8 @@ mod tests {
     mod part_2 {
         use std::ops::Range;
 
-        use advent_of_code_2023::shared::solution::read_file_examples;
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::{test_example_part_2, test_part_2};
         use pretty_assertions::assert_eq;
 
         use crate::parse::{RangeOfSeeds, parse_lines};

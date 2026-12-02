@@ -1,9 +1,9 @@
 use std::cmp::Ordering;
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 
-advent_of_code_2023::solution!(248_559_379, 249_631_254);
+advent_of_code::solution!(248_559_379, 249_631_254);
 
 #[derive(Debug, PartialEq, Eq, Ord, PartialOrd, Hash)]
 enum Card {
@@ -212,8 +212,8 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2023::shared::solution::read_file_examples;
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::{test_example_part_1, test_part_1};
         use pretty_assertions::assert_eq;
 
         use crate::{Card, DAY, Hand, Type, parse_game, parse_hands};
@@ -416,7 +416,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
         use pretty_assertions::assert_eq;
 
         use crate::{Hand, Type, parse_game, parse_game_jack_is_wildcard};

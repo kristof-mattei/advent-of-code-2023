@@ -1,6 +1,6 @@
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2023::solution!(10_276_166, 598_693_078_798_usize);
+advent_of_code::solution!(10_276_166, 598_693_078_798_usize);
 
 #[derive(PartialEq, Eq)]
 enum What {
@@ -154,8 +154,8 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2023::shared::solution::read_file_examples;
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::{test_example_part_1, test_part_1};
         use pretty_assertions::assert_eq;
 
         use crate::{DAY, Galaxy, parse_input};
@@ -182,8 +182,8 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2023::shared::solution::read_file_examples;
-        use advent_of_code_2023::test_part_2;
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::test_part_2;
         use pretty_assertions::assert_eq;
 
         use crate::{DAY, parse_input, sum_lengths_between_galaxies};

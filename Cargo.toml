@@ -15,6 +15,7 @@ include = ["src/**", "/LICENSE", "/LICENSE-*"]
 default = []
 
 [dependencies]
+advent-of-code = { git = "https://github.com/kristof-mattei/advent-of-code" }
 hashbrown = { version = "=0.17.2", default-features = false, features = [
     "default-hasher",
     "equivalent",

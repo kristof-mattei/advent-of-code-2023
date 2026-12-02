@@ -1,14 +1,12 @@
 #![expect(clippy::type_complexity, reason = "It's Advent of Code")]
-use advent_of_code_2023::shared::grids::grid::Grid;
-use advent_of_code_2023::shared::grids::{
-    GridIter as _, HorizontalVerticalDirection, Neighbors as _,
-};
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::grids::grid::Grid;
+use advent_of_code::grids::{GridIter as _, HorizontalVerticalDirection, Neighbors as _};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::hash_map::Entry;
 use hashbrown::{HashMap, HashSet};
 use pretty_assertions::assert_matches;
 
-advent_of_code_2023::solution!(2502, 6726);
+advent_of_code::solution!(2502, 6726);
 
 #[derive(Debug)]
 enum Block {
@@ -339,7 +337,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod tests {
     mod part_1 {
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -353,7 +351,7 @@ mod tests {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

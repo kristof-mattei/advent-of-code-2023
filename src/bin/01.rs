@@ -1,8 +1,8 @@
 #![expect(clippy::string_slice, reason = "Advent of Code is ASCII only")]
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2023::solution!(54159, 53866);
+advent_of_code::solution!(54159, 53866);
 
 fn first_09_digit(line: &str) -> Option<(usize, u32)> {
     line.chars()
@@ -116,7 +116,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod tests {
     mod part_1 {
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -130,7 +130,7 @@ mod tests {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
         use pretty_assertions::assert_eq;
 
         use crate::{first_word_digit, last_word_digit};

@@ -1,8 +1,8 @@
 use std::convert::Into as _;
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2023::solution!(345_015, 42_588_603);
+advent_of_code::solution!(345_015, 42_588_603);
 
 fn parse_lines(input: &str) -> Vec<(usize, usize)> {
     let mut time_and_distances = Vec::new();
@@ -114,7 +114,7 @@ fn calculate_possibilities(time: usize, distance: usize) -> usize {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -128,7 +128,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
