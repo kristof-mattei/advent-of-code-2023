@@ -17,6 +17,7 @@ grcov
 headgreen
 idents
 jkkk
+kjanat
 kristof
 lintian
 mattei
@@ -31,10 +32,12 @@ postprocessors
 profraw
 pyflakes
 qjjq
+qlty
+qltysh
 rawfile
 retag
 retagging
-rhysd
+retags
 rustflags
 samply
 sccache
@@ -45,7 +48,6 @@ slurpfile
 startswith
 striptags
 supertrait
-swellaby
 taiki
 targetplatformdash
 telem
@@ -62,3 +64,4 @@ urdl
 usernamehw
 vadimcn
 zizmor
+zizmor's
