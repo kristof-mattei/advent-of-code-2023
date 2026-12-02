@@ -1,24 +1,22 @@
-# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # check=skip=SecretsUsedInArgOrEnv;error=true
 
 # Rust toolchain setup
-FROM --platform=${BUILDPLATFORM} rust:1.99.1-slim-trixie@sha256:ea0999ff67355d958b8799b6751c879a6d770076d26047dca66f6e51e77930d3 AS rust-base
+FROM --platform=${BUILDPLATFORM} rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS rust-base
 
 ARG APPLICATION_NAME
 ARG DEBIAN_FRONTEND=noninteractive
-
-RUN rm -f /etc/apt/apt.conf.d/docker-clean \
-    && echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache
 
 RUN apt-get update \
     && apt-get upgrade --yes \
     && apt-get install --no-install-recommends --yes \
         patch \
-        xz-utils
+        xz-utils \
+    && rm --recursive --force /var/lib/apt/lists/*
 
 # trixie only has cargo-auditable 0.6.6, we need >= 0.6.7 for a bare linker
-ADD --checksum=sha256:7676443367c5e33d9fb22acef63cccb5e9202de12dae1b0579995eb3e2bc7a18 https://github.com/rust-secure-code/cargo-auditable/releases/download/v0.7.7/cargo-auditable-x86_64-unknown-linux-musl.tar.xz /tmp/cargo-auditable-x86_64.tar.xz
-ADD --checksum=sha256:c324af56990601354bbf40080f582ba46f8ec8b807a1388e25bb7e429d285c18 https://github.com/rust-secure-code/cargo-auditable/releases/download/v0.7.7/cargo-auditable-aarch64-unknown-linux-musl.tar.xz /tmp/cargo-auditable-aarch64.tar.xz
+ADD --checksum=sha256:6de0005fc0d414551da45d679bca258565d521ff8ee51c9da10ceed6b957a033 https://github.com/rust-secure-code/cargo-auditable/releases/download/v0.7.8/cargo-auditable-x86_64-unknown-linux-musl.tar.xz /tmp/cargo-auditable-x86_64.tar.xz
+ADD --checksum=sha256:3a84e9242f1309e519e7eeb941e08c7857ca62ce663913c222a73481120461a5 https://github.com/rust-secure-code/cargo-auditable/releases/download/v0.7.8/cargo-auditable-aarch64-unknown-linux-musl.tar.xz /tmp/cargo-auditable-aarch64.tar.xz
 
 RUN tar --extract --xz --no-same-owner --strip-components 1 \
         --directory /usr/local/cargo/bin \
@@ -59,6 +57,8 @@ ARG TARGETARCH
 ARG TARGETOS
 # v2, v3 or empty
 ARG TARGETVARIANT
+# Rust target triple, set in `rust-linux-amd64` or `rust-linux-arm64`
+ARG TARGET
 # like TARGETPLATFORM, but with dashes
 ARG TARGETPLATFORMDASH="${TARGETOS}-${TARGETARCH}-${TARGETVARIANT:-base}"
 ARG CARGO_TARGET_DIR=/build/target/${TARGETPLATFORMDASH}
@@ -66,30 +66,16 @@ ARG CARGO_TARGET_DIR=/build/target/${TARGETPLATFORMDASH}
 # Debian architecture names match TARGETARCH for amd64 and arm64
 RUN if [ "$(dpkg --print-architecture)" != "${TARGETARCH}" ]; then dpkg --add-architecture "${TARGETARCH}"; fi \
     && apt-get update \
-    && apt-get install --no-install-recommends --yes "musl-tools:${TARGETARCH}"
+    && apt-get install --no-install-recommends --yes "musl-tools:${TARGETARCH}" \
+    && rm --recursive --force /var/lib/apt/lists/*
 
-RUN rustup target add ${TARGET}
+RUN rustup target add "${TARGET}"
 
-# The following block
-# creates an empty app, and we copy in Cargo.toml and Cargo.lock as they represent our dependencies
-# This allows us to copy in the source in a different layer which in turn allows us to leverage Docker's layer caching
-# That means that if our dependencies don't change rebuilding is much faster
+# building an empty app with only the manifests and Cargo.lock puts the dependencies in their own layer, which Docker's layer cache reuses while they do not change
 WORKDIR /build
+RUN cargo init --bin --vcs none --name "${APPLICATION_NAME}"
 COPY ./.cargo ./.cargo
 COPY ./Cargo.toml ./Cargo.lock ./
-
-# main crate
-WORKDIR /build/crates/
-RUN cargo new --bin --vcs none ${APPLICATION_NAME}
-COPY ./crates/${APPLICATION_NAME}/Cargo.toml ./${APPLICATION_NAME}/Cargo.toml
-RUN echo "fn main() {}" > ./${APPLICATION_NAME}/src/build.rs
-
-# repeat this for each crate
-WORKDIR /build/crates/
-RUN cargo new --lib --vcs none shared
-COPY ./crates/shared/Cargo.toml ./shared/Cargo.toml
-
-WORKDIR /build
 
 RUN cargo fetch --locked
 
@@ -101,10 +87,10 @@ FROM rust-cargo-build AS rust-build
 WORKDIR /build
 
 # now we copy in the source which is more prone to changes and build it
-COPY ./crates ./crates
+COPY ./src ./src
 
-# ensure cargo picks up on the fact that we copied in our code
-RUN find ./crates -type f -name '*.rs' -exec touch {} +
+# the copied sources get a newer mtime than the empty app's build, so cargo rebuilds them
+RUN find ./src -type f -name '*.rs' -exec touch {} +
 
 ENV PATH="/output/bin:$PATH"
 
@@ -113,7 +99,7 @@ COPY ./version-bump.patch ./
 RUN [ ! -s version-bump.patch ] || patch --strip 1 < version-bump.patch
 
 # --release not needed, it is implied with install
-RUN cargo auditable install --frozen --path "./crates/${APPLICATION_NAME}/" --root /output --target "${TARGET}"
+RUN cargo auditable install --frozen --path . --root /output --target "${TARGET}"
 
 # Final stage, no `BUILDPLATFORM`, this one is run where it is deployed
 FROM scratch
