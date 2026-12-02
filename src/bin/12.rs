@@ -1,9 +1,9 @@
 use std::fmt::Debug;
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 
-advent_of_code_2023::solution!(7191, 6_512_849_198_636_u64);
+advent_of_code::solution!(7191, 6_512_849_198_636_u64);
 
 #[derive(Clone, PartialEq, Eq)]
 enum State {
@@ -232,8 +232,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2023::shared::Parts as _;
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{Parts as _, test_example_part_1, test_part_1};
         use pretty_assertions::assert_eq;
 
         use crate::Solution;
@@ -280,7 +279,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

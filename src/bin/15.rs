@@ -1,10 +1,10 @@
 use std::rc::Rc;
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 use hashbrown::hash_map::Entry;
 
-advent_of_code_2023::solution!(512_797, 262_454);
+advent_of_code::solution!(512_797, 262_454);
 
 fn parse_input(input: &str) -> Vec<Label> {
     let parsed = input.trim().split(',').map(Label::new).collect::<Vec<_>>();
@@ -156,8 +156,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2023::shared::Parts as _;
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{Parts as _, test_example_part_1, test_part_1};
         use pretty_assertions::assert_eq;
 
         use crate::Solution;
@@ -179,7 +178,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
         use pretty_assertions::assert_eq;
 
         use crate::hash_single;

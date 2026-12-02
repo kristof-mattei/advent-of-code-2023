@@ -1,9 +1,9 @@
 use std::collections::VecDeque;
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 
-advent_of_code_2023::solution!(506_202);
+advent_of_code::solution!(506_202);
 
 const CUT_SIZE: usize = 3;
 
@@ -183,7 +183,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod tests {
     mod part_1 {
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {

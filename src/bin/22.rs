@@ -1,7 +1,7 @@
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::{HashMap, HashSet};
 
-advent_of_code_2023::solution!(490, 96356);
+advent_of_code::solution!(490, 96356);
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 struct Piece {
@@ -253,7 +253,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod tests {
     mod part_1 {
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -267,7 +267,7 @@ mod tests {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

@@ -1,10 +1,10 @@
 use std::str::FromStr;
 
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use z3::ast::Int;
 use z3::{SatResult, Solver};
 
-advent_of_code_2023::solution!(21679, 566_914_635_762_564_i64);
+advent_of_code::solution!(21679, 566_914_635_762_564_i64);
 
 struct Hailstone {
     px: i128,
@@ -167,8 +167,8 @@ impl Parts for Solution {
 #[cfg(test)]
 mod tests {
     mod part_1 {
-        use advent_of_code_2023::shared::solution::read_file_examples;
-        use advent_of_code_2023::test_part_1;
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::test_part_1;
         use pretty_assertions::assert_eq;
 
         use crate::{DAY, count_crossings, parse_input};
@@ -191,7 +191,7 @@ mod tests {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

@@ -1,8 +1,8 @@
-use advent_of_code_2023::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::HashMap;
 use regex::Regex;
 
-advent_of_code_2023::solution!(420_739, 130_251_901_420_382_usize);
+advent_of_code::solution!(420_739, 130_251_901_420_382_usize);
 
 use std::sync::LazyLock;
 
@@ -387,7 +387,7 @@ fn workflow_recursive(
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2023::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -401,7 +401,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2023::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
