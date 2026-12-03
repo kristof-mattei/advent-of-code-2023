@@ -62,7 +62,7 @@ fn parse_input(input: &str) -> Grid<Block> {
 fn find_longest_path(grid: &Grid<Block>) -> Option<usize> {
     let start = (0, 1);
 
-    let end = (grid.get_row_length() - 1, grid.get_column_length() - 2);
+    let end = (grid.get_row_count() - 1, grid.get_column_count() - 2);
 
     assert_matches!(grid[end.0][end.1], Block::Open, "Bad input");
 
@@ -207,7 +207,7 @@ impl Graph {
 
 fn brute_force_graph(grid: &Grid<Block>) -> usize {
     let start = (0, 1);
-    let end = (grid.get_row_length() - 1, grid.get_column_length() - 2);
+    let end = (grid.get_row_count() - 1, grid.get_column_count() - 2);
 
     let mut list = vec![((start, start), HorizontalVerticalDirection::Down, 0)];
 
